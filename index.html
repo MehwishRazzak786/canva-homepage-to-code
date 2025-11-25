@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Canva.com clone</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* -------------------------
+       Variables & base
+       -------------------------*/
+    :root {
+      --grad-top: #8a42ff;
+      --grad-mid: #3b8dff;
+      --grad-bottom: #45d4e4;
+      --hero-color: #ffffff;
+      --max-width: 1200px;
+      --gutter: 24px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      color: var(--hero-color);
+      background: linear-gradient(170deg, var(--grad-top) 0%, var(--grad-mid) 50%, var(--grad-bottom) 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* -------------------------
+       Header / Nav
+       -------------------------*/
+    header {
+      width: 100%;
+      padding: 24px calc(2 * var(--gutter));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 10;
+      margin: 0 auto;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo img {
+      width: 96px;
+      height: auto;
+    }
+
+    header nav {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      margin-left: 60px;
+    }
+    header nav a {
+      color: rgba(255, 255, 255, 0.95);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 16px;
+      opacity: 0.95;
+      transition: opacity 0.2s;
+    }
+    header nav a:hover { opacity: 1; }
+
+    .auth {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn-pill {
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: 0;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 1.5;
+      transition: all 0.2s;
+    }
+    .btn-signup {
+      background-color: #8a42ffd2;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    .btn-signup:hover { background-color: #9c5aff; }
+    .btn-login {
+      background: #fff;
+      color: #0d0c22;
+    }
+    .btn-login:hover { background-color: rgba(255,255,255,0.9); }
+
+    .hamburger { display: none; background: transparent; border: 0; color: var(--hero-color); font-size: 28px; cursor: pointer; }
+
+    /* -------------------------
+       Hero
+       -------------------------*/
+    .hero {
+      flex-grow: 1;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 16px 180px 16px;
+      text-align: center;
+    }
+    .container {
+      width: 100%;
+      padding: 0 var(--gutter);
+    }
+
+    h1 {
+      margin: 0 auto 24px;
+      color: var(--hero-color);
+      font-weight: 400;
+      font-size: clamp(48px, 8vw, 120px);
+      line-height: 1.05;
+      letter-spacing: -2px;
+    }
+
+    p.lead {
+      max-width: 720px;
+      margin: 0 auto 32px;
+      font-size: clamp(18px, 2vw, 22px);
+      color: rgba(255, 255, 255, 0.92);
+      line-height: 1.6;
+      font-weight: 400;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-light, .btn-dark {
+      padding: 16px 32px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 18px;
+      border: 0;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-light {
+      background: #fff;
+      color: #0d0c22;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    }
+     .btn-light:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12); }
+    .btn-dark {
+      background: rgba(0, 0, 0, 0.535);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .btn-dark:hover { background: rgba(0, 0, 0, 0.35); }
+
+    /* -------------------------
+       Animated Decorations
+       -------------------------*/
+    .decorations {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 250px;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .decorations .shape {
+        position: absolute;
+        display: block;
+        bottom: -80px;
+        animation: float-up 10s infinite ease-in-out;
+        opacity: 0.8;
+        filter: drop-shadow(0 5px 15px rgba(0,0,0,0.1));
+    }
+    .shape-1 { left: 5%; width: 80px; animation-duration: 12s; animation-delay: 1s; }
+    .shape-2 { left: 15%; width: 120px; animation-duration: 15s; animation-delay: 3s; }
+    .shape-3 { left: 28%; width: 50px; animation-duration: 8s; animation-delay: 0s; }
+    .shape-4 { right: 25%; width: 70px; animation-duration: 11s; animation-delay: 2s; }
+    .shape-5 { right: 15%; width: 110px; animation-duration: 14s; animation-delay: 4s; }
+    .shape-6 { right: 5%; width: 60px; animation-duration: 9s; animation-delay: 1.5s; }
+
+    @keyframes float-up {
+      0% { transform: translateY(0px) rotate(0deg); opacity: 0.8; }
+      50% { transform: translateY(-150px) rotate(20deg); opacity: 1; }
+      100% { transform: translateY(0px) rotate(0deg); opacity: 0.8; }
+    }
+
+    /* -------------------------
+       Responsive
+       -------------------------*/
+    @media (max-width: 900px) {
+      header nav { 
+        display: none; 
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #fff;
+        padding: 24px;
+        flex-direction: column;
+        gap: 20px;
+        border-radius: 0 0 12px 12px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        align-items: flex-start;
+      }
+      .nav-open header nav { display: flex; }
+      header nav a { color: #0d0c22; font-weight: 600; font-size: 18px; }
+
+      .hamburger { 
+        display: inline-block; 
+        z-index: 11;
+        font-size: 32px;
+      }
+      .hamburger .icon-close { display: none; }
+      .nav-open .hamburger .icon-close { display: block; }
+      .nav-open .hamburger .icon-open { display: none; }
+      
+      .nav-open {
+        overflow: hidden;
+      }
+
+      .container { padding: 0 18px; }
+      header { padding: 18px 24px; }
+      h1 { font-size: clamp(42px, 10.5vw, 92px); }
+      .hero { padding-top: 40px; padding-bottom: 120px; }
+    }
+
+    @media (max-width: 520px) {
+      h1 { font-size: clamp(38px, 12vw, 60px); line-height: 1.1; letter-spacing: -1px;}
+      .hero { padding-bottom: 80px; }
+      .btn-light, .btn-dark { width: 100%; max-width: 420px; font-size: 16px; padding: 14px 24px;}
+      .auth { display: none; }
+      .decorations { display: none; } /* Hide complex anims on small devices */
+    }
+
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid rgba(255, 255, 255, 0.4);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="logo.svg" alt="Canva logo">
+    </div>
+
+    <button class="hamburger" aria-label="Open menu" onclick="document.body.classList.toggle('nav-open')">
+      <span class="icon-open" aria-hidden="true">☰</span>
+      <span class="icon-close" aria-hidden="true">&times;</span>
+    </button>
+
+    <nav aria-label="Primary navigation">
+      <a href="#">Design</a>
+      <a href="#">Product</a>
+      <a href="#">Plans</a>
+      <a href="#">Business</a>
+      <a href="#">Education</a>
+      <a href="#">Help</a>
+    </nav>
+
+    <div class="auth">
+      <button class="btn-pill btn-signup">Sign up</button>
+      <button class="btn-pill btn-login">Log in</button>
+    </div>
+  </header>
+
+  <main class="hero" role="main">
+    <div class="container">
+      <h1>A new era<br>of imagination</h1>
+      <p class="lead">Discover a whole new world of skills and tools designed to put your imagination to work.</p>
+
+      <div class="hero-actions">
+        <button class="btn-light">Start designing for free</button>
+        <button class="btn-dark">Explore our launches</button>
+      </div>
+    </div>
+  </main>
+
+  <div class="decorations" aria-hidden="true">
+    <!-- Simplified Graduation Cap -->
+    <svg class="shape shape-1" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+      <path d="M40 0 L0 20 L40 40 L80 20 Z" fill="#8a42ff"/>
+      <path d="M10 25 L10 45 L70 45 L70 25 Z" fill="#7b35f2"/>
+      <rect x="35" y="45" width="10" height="20" fill="#7b35f2"/>
+    </svg>
+    <!-- Letter T -->
+    <svg class="shape shape-2" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="100" height="30" rx="15" fill="rgba(255,255,255,0.9)"/>
+      <rect x="35" y="15" width="30" height="105" rx="15" fill="rgba(255,255,255,0.9)"/>
+    </svg>
+     <!-- Letter A -->
+    <svg class="shape shape-3" viewBox="0 0 90 100" xmlns="http://www.w3.org/2000/svg">
+        <path d="M45 0 L0 100 L20 100 L35 50 H55 L70 100 L90 100 Z" fill="#ff4e8a" />
+    </svg>
+     <!-- Circle -->
+    <svg class="shape shape-4" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="40" cy="40" r="40" fill="#45d4e4" />
+    </svg>
+    <!-- Abstract Shape 1 -->
+    <svg class="shape shape-5" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 50 C 0 22, 22 0, 50 0 S 100 22, 100 50 S 78 100, 50 100 S 0 78, 0 50" fill="#6b47ff" />
+        <path d="M20 50 C 20 33, 33 20, 50 20 S 80 33, 80 50 S 67 80, 50 80 S 20 67, 20 50" fill="#8a42ff" />
+    </svg>
+    <!-- Abstract Shape 2 (Triangle) -->
+    <svg class="shape shape-6" viewBox="0 0 70 80" xmlns="http://www.w3.org/2000/svg">
+        <path d="M35 0 L70 80 L0 80 Z" fill="#ffc700" />
+    </svg>
+  </div>
+
+
+</body>
+</html>
